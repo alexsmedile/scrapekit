@@ -45,6 +45,7 @@ No URL yet (need to search)?
 Have a URL:
   Google Docs HTML / mobilebasic      →  native reader → bounded direct HTTP + clean HTML extraction
   PDF / DOCX / PPTX / structured doc  →  docling
+  Pinterest pin / pin.it images       →  gallery-dl + configured browser cookies → validate saved media
   Instagram post / reel / gallery     →  gallery-dl / yt-dlp → diagnose → conditional media fallbacks
   Login-gated / needs real cookies     →  browser-harness
   Other social / e-commerce / maps     →  apify (platform actor — generic scrapers blocked)
@@ -95,6 +96,14 @@ anonymously. Never strip cookies or enable a public fallback automatically; a
 cookie-free attempt requires an explicit user request and the failure conditions
 in [media recovery](references/media-transcripts.md#diagnose-before-choosing-another-route).
 Keep the selected account and credentials private.
+
+### Pinterest visual references
+
+For Pinterest pins, including `pin.it` short links, prefer `gallery-dl` with the
+configured browser/profile cookies for original images and metadata. An empty page
+reader is not evidence that the pin is inaccessible. Follow the bounded acquisition
+and inspection procedure in [Pinterest image references](references/media-transcripts.md#pinterest-image-references);
+use browser inspection when needed, after diagnosing downloader failures.
 
 ### Instagram acquisition and diagnosis
 
@@ -167,6 +176,7 @@ GitHub repo:                  playwright → jina → tavily → firecrawl
 SPA / React / Notion:         webclaw → playwright → jina → firecrawl
 YouTube media / captions:     yt-dlp / native captions → youtube-transcript-api / existing local ASR
 YouTube page metadata:        platform actor / page reader; inspect actual returned fields
+Pinterest images / pin.it:    gallery-dl + selected browser cookies → validate originals → conditional browser inspection
 Instagram:                   gallery-dl / yt-dlp → diagnose cookie route → independent extractor / browser
 other social media:          apify (platform actor)
 e-commerce / Amazon:          apify (junglee/amazon-crawler)
@@ -190,6 +200,7 @@ search (no URL):              searxng → jina search → firecrawl search
 | GitHub repo | playwright | webclaw thin (1.8k), playwright complete (7.9k) |
 | YouTube video / transcript | yt-dlp / platform captions; youtube-transcript-api or configured local ASR | validate actual media or nonempty timed cues |
 | YouTube page / channel metadata | platform actor or jina | page text/description is not a spoken transcript; no guaranteed bot immunity |
+| Pinterest image references / pin.it | gallery-dl with selected browser cookies | acquire actual images and metadata; inspect saved originals, not page titles |
 | Instagram posts / reels / mixed galleries | gallery-dl / yt-dlp with selected browser cookies | diagnose the cookie route; see media recovery protocol |
 | TikTok / Facebook / LinkedIn / X | apify (platform actor) | — |
 | Reddit / Google Maps / Amazon | apify (platform actor) | — |

@@ -6,6 +6,7 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 ## [Unreleased]
 
 ### Fixed
+- Pinterest image references, including pin.it links, route to gallery-dl with configured browser cookies and validated originals before relying on page readers.
 - Google Docs HTML recovery distinguishes native-reader errors from access denial and uses bounded direct fetching plus clean local extraction without assuming BeautifulSoup is installed.
 
 ## [1.6.1] — 2026-11-07

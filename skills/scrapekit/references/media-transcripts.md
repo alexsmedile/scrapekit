@@ -121,11 +121,46 @@ retain page/time mapping and reuse those frames without new extraction.
 fixtures. Fixture success proves the tested helper paths, not live platform access,
 ASR/OCR accuracy, full playback inspection or transfer to another video's style.
 
+## Pinterest image references
+
+For visual studies of Pinterest pins (including `pin.it` short URLs), prefer
+`gallery-dl` with explicit cookies from the configured existing browser/profile.
+Keep project-owned acquisition/corpus rules authoritative; resolve the selected
+profile and capture directory from configuration or established context, not from
+an invented personal default. An empty HTML response or unavailable page-reader
+result does not establish that the image is inaccessible.
+
+Example after resolving `BROWSER_PROFILE`, `PIN_URL` and `CAPTURE_DIR` (one pin per
+capture directory; profile uses gallery-dl's documented browser/profile syntax):
+
+```sh
+mkdir -p "$CAPTURE_DIR"
+gallery-dl --config-ignore --cookies-from-browser "$BROWSER_PROFILE" \
+  --directory "$CAPTURE_DIR" --write-metadata "$PIN_URL" \
+  > "$CAPTURE_DIR/download.private.log" 2>&1
+```
+
+Do not inherit global download paths or executable hooks. Verify actual readable
+image files, pin membership and retained metadata; inspect the saved originals at
+readable size before drawing visual conclusions. Keep source pin URLs and file
+mapping for the study. A successful exit, metadata alone or a filename is not proof
+of an acquired or visually reviewed reference. Route Pinterest video pins through
+the video evidence protocol rather than treating a thumbnail as the full video.
+
+Diagnose cookie/profile access, extractor support, redirects, TLS and network errors
+separately. Use browser inspection when the extractor cannot retrieve the requested
+content; stop automatic retries on rate limits/challenges. Never disable TLS or
+silently omit cookies. Keep cookie values, signed media URLs, raw metadata and logs
+private; surface only sanitized source identities and results. Record whether the
+route is recommended, locally checked or actually live-tested; user feedback about
+this route is not evidence that this session completed an authenticated download.
+
 ## Choose the evidence required
 
 | Need | First route | Conditional fallback |
 |---|---|---|
 | Video picture and sound | yt-dlp with selected browser cookies and global config disabled | Diagnose cookie route; independent extractor with the same selected session or observed browser media. No-cookie retry only on explicit user request and observed public access. |
+| Pinterest image reference | gallery-dl with selected browser cookies, config disabled and metadata retained; validate and inspect saved originals | Diagnose failure, then browser inspection when appropriate; stop on rate limits/challenges |
 | Ordered/mixed Instagram gallery | gallery-dl with selected cookies for metadata and media, metadata-derived membership and archive | Platform actor or browser capture; reconcile missing pages explicitly |
 | Platform transcript | Exact-language published subtitle track, then explicitly selected automatic track | YouTube Transcript API on YouTube; local ASR when audio exists |
 | Speech from local media | Existing configured Whisper Python/model | Existing whisper.cpp runtime and compatible model; an alternate runtime is not independent accuracy evidence |
